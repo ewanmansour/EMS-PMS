@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  ems-db:
+    image: postgres:15-alpine
+    container_name: ems-db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ems_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  ems-server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: ems-server
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://postgres:postgres@ems-db:5432/ems_db?schema=public
+      - JWT_SECRET=ems-access-token-jwt-secret-key-39281-xyz
+      - JWT_REFRESH_SECRET=ems-refresh-token-jwt-secret-key-49201-abc
+      - JWT_ACCESS_EXPIRY=15m
+      - JWT_REFRESH_EXPIRY=7d
+      - CLIENT_URL=http://localhost:8080
+    depends_on:
+      - ems-db
+    volumes:
+      - uploads_data:/app/uploads
+
+  ems-client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: ems-client
+    restart: always
+    ports:
+      - "8080:80"
+    depends_on:
+      - ems-server
+
+volumes:
+  postgres_data:
+  uploads_data:

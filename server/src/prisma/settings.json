@@ -1,0 +1,18 @@
+{
+  "companyName": "EMS Corporation",
+  "logo": "",
+  "timezone": "Africa/Cairo",
+  "workingHours": {
+    "start": "09:00",
+    "end": "17:00",
+    "gracePeriodMinutes": 15
+  },
+  "holidays": [
+    { "name": "New Year's Day", "date": "2026-01-01" },
+    { "name": "Christmas Day", "date": "2026-12-25" }
+  ],
+  "emailSettings": {
+    "senderName": "EMS Portal",
+    "senderEmail": "no-reply@ems.company.com"
+  }
+}
